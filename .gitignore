@@ -1,0 +1,7 @@
+# Local tooling, not part of the deployed site
+.claude/
+ui-ux-pro-max-skill-main/
+
+# OS cruft
+.DS_Store
+Thumbs.db

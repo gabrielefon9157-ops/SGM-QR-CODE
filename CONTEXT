@@ -1,0 +1,31 @@
+# CONTESTO SGM ( Stop Getting Mad )
+
+SGM  consiste in una start up che mira a portare la personalizzazione delle interfacce lavorative a un nuovo livello, si basa sul concetto principale che ogni utente possa essere raggruppato in un cluster di persone simili a lui e che a questo cluster possa essere fornita un interfaccia studiata appositamente per loro , il punto principale di SGM è quindi creare un software che renda gli effettivi movimenti di un utente all’interno di un interfaccia categorizzabili, analizzabili e utilizzabili per creare un interfaccia migliorata con un design e una UX più personale.
+
+## FUNZIONAMENTO
+
+il funzionamento principale di SGM si potrebbe realizzare creando 3 input ovvero:
+storico persona —> come la persona è solita agire, il suo ruolo 
+dati analisi interazioni → come la persona si muove e si comporta all’interno del sito
+immagini, codice interfaccia → necessario per avere un idea chiara di quale stile e brand identity debba mantenere effettivamente il sito.
+
+dopo che questi 3 input vengono aggregati, si generà attraverso il primo agente AI un report utilizzabile come prompt per altri agenti in cui si spiegano problemi e possibili soluzioni, 
+
+successivamente si unisce questo report ai dati, il sito base e lo storico della persona e si iniziano a creare dei prototipi e a reiterare.
+la creazione dei prototipi deve avvenire grazie a 4 agenti principali 
+1. agente che mantiene il contesto e il design system solidi e li faccia rispettare 
+2. agente che crea le interfacce basate sul report e sui dati e sul agente di contesto che continua sempre a controllare 
+3. agente che crea il report finale dettagliato sul motivo per cui fare una scelta di questo tipo e che guidi verso il prototipo migliore.
+4. agente di supervisione e accettazione, agente che controlla ogni volta che si arriva alla conclusione del terzo agente che siano state rispettate in maniera corretta il contesto e il design system e che il website prototype sia effettivamente accettabile ( lo capisce attraverso una soglia di accettazione ) 
+
+il ciclo si ripete finchè non si raggiungono tot token usati oppure finchè 3 prototipi non vengono accettati e salvati in una determinata cartella.
+
+## BRAND IDENTITY
+
+SGM non vuole solo aiutare le persone umane ad avere un idea chiara su quale decisione prendere ma anche ad avere una potenza di lavoro umano quadruplicata grazie all’nostro servizio.
+Noi ci definiamo come un software amico che ti dice in maniera diretta e professionale ma allo stesso tempo amichevole come potrebbe essere meglio agire sulle interfacce utenti. 
+
+## BUSINESS MODEL
+
+Noi agiremmo principalmente come un software su licenza personalizzabile che ti permetta di ottenere tot prototipi e decisioni più chiare all’anno. 
+(SAS)
