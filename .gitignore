@@ -5,3 +5,6 @@ ui-ux-pro-max-skill-main/
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# Node dependencies (Vercel installs these on deploy)
+node_modules/

@@ -667,7 +667,7 @@ body {
   gap: 14px;
   margin-top: 8px;
   width: 100%;
-  max-width: 260px;
+  max-width: 300px;
 }
 
 .rating-row {
@@ -714,6 +714,13 @@ body {
 .feedback-input:focus {
   border-color: var(--sgm-pink);
   background: rgba(255, 255, 255, 0.1);
+}
+
+.feedback-textarea {
+  resize: vertical;
+  min-height: 76px;
+  font-family: inherit;
+  line-height: 1.5;
 }
 
 .feedback-submit {

@@ -199,7 +199,9 @@
           </div>
           <input type="hidden" id="rating-value" name="rating" value="0">
 
-          <input type="text" id="feedback-name" name="name" class="feedback-input" placeholder="Il tuo nome" required>
+          <textarea id="feedback-comment" name="comment" class="feedback-input feedback-textarea" placeholder="Lascia un commento" required></textarea>
+          <input type="text" id="feedback-name" name="name" class="feedback-input" placeholder="Nome e Cognome" required>
+          <input type="email" id="feedback-email" name="email" class="feedback-input" placeholder="Email" required>
 
           <button type="submit" class="feedback-submit" id="feedback-submit">Invia</button>
           <p class="feedback-error" id="feedback-error" hidden>Seleziona una valutazione prima di inviare.</p>

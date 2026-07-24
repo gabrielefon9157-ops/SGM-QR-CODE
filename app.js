@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Feedback form: star rating + Formspree submission ---
+  // --- Feedback form: star rating + submission to the Google Sheets backend ---
   const stars = document.querySelectorAll('.star');
   const ratingInput = document.getElementById('rating-value');
   const feedbackForm = document.getElementById('feedback-form');
@@ -195,8 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackThanks = document.getElementById('feedback-thanks');
   const feedbackSubmit = document.getElementById('feedback-submit');
 
-  // TODO: sostituisci con il tuo endpoint Formspree reale (crea un form gratuito su formspree.io)
-  const FEEDBACK_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  const FEEDBACK_ENDPOINT = '/api/submit-feedback';
 
   stars.forEach((star) => {
     star.addEventListener('click', () => {
@@ -210,6 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (feedbackForm) {
+    const feedbackComment = document.getElementById('feedback-comment');
+    const feedbackName = document.getElementById('feedback-name');
+    const feedbackEmail = document.getElementById('feedback-email');
+
     feedbackForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const rating = ratingInput ? parseInt(ratingInput.value, 10) : 0;
@@ -221,25 +224,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return;
       }
+      if (!feedbackComment.value.trim() || !feedbackName.value.trim() || !feedbackEmail.value.trim()) {
+        if (feedbackError) {
+          feedbackError.textContent = 'Compila commento, nome ed email prima di inviare.';
+          feedbackError.hidden = false;
+        }
+        return;
+      }
+      if (!feedbackEmail.value.includes('@')) {
+        if (feedbackError) {
+          feedbackError.textContent = 'Inserisci un indirizzo email valido.';
+          feedbackError.hidden = false;
+        }
+        return;
+      }
       if (feedbackError) feedbackError.hidden = true;
 
       feedbackSubmit.disabled = true;
       feedbackSubmit.textContent = 'Invio...';
 
-      if (FEEDBACK_ENDPOINT.includes('YOUR_FORM_ID')) {
-        console.warn('[SGM] Formspree non configurato: sostituisci FEEDBACK_ENDPOINT in app.js con il tuo endpoint reale (https://formspree.io/f/...).');
-        feedbackForm.hidden = true;
-        if (feedbackThanks) feedbackThanks.hidden = false;
-        return;
-      }
-
       try {
         const res = await fetch(FEEDBACK_ENDPOINT, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(feedbackForm)
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rating: ratingInput.value,
+            comment: feedbackComment.value.trim(),
+            name: feedbackName.value.trim(),
+            email: feedbackEmail.value.trim()
+          })
         });
-        if (!res.ok) throw new Error('Formspree response not ok');
+        if (!res.ok) throw new Error('Backend response not ok');
         feedbackForm.hidden = true;
         if (feedbackThanks) feedbackThanks.hidden = false;
       } catch (err) {
