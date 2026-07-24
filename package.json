@@ -1,9 +1,0 @@
-{
-  "name": "sgm-qr-code",
-  "version": "1.0.0",
-  "private": true,
-  "description": "SGM QR-code landing page (static site + a single Vercel serverless function for feedback storage)",
-  "dependencies": {
-    "googleapis": "^144.0.0"
-  }
-}

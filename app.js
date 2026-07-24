@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Feedback form: star rating + submission to the Google Sheets backend ---
+  // --- Feedback form: star rating + submission straight to a Google Form (answers land in its linked Sheet) ---
   const stars = document.querySelectorAll('.star');
   const ratingInput = document.getElementById('rating-value');
   const feedbackForm = document.getElementById('feedback-form');
@@ -195,7 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackThanks = document.getElementById('feedback-thanks');
   const feedbackSubmit = document.getElementById('feedback-submit');
 
-  const FEEDBACK_ENDPOINT = '/api/submit-feedback';
+  // TODO: sostituisci con il tuo ID form e i tuoi entry ID reali (vedi istruzioni)
+  const GOOGLE_FORM_ID = 'YOUR_FORM_ID';
+  const GOOGLE_FORM_ENTRIES = {
+    rating: 'entry.YOUR_RATING_ENTRY_ID',
+    comment: 'entry.YOUR_COMMENT_ENTRY_ID',
+    name: 'entry.YOUR_NAME_ENTRY_ID',
+    email: 'entry.YOUR_EMAIL_ENTRY_ID'
+  };
 
   stars.forEach((star) => {
     star.addEventListener('click', () => {
@@ -243,18 +250,28 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackSubmit.disabled = true;
       feedbackSubmit.textContent = 'Invio...';
 
+      if (GOOGLE_FORM_ID.includes('YOUR_FORM_ID')) {
+        console.warn('[SGM] Google Form non configurato: sostituisci GOOGLE_FORM_ID e GOOGLE_FORM_ENTRIES in app.js (vedi istruzioni).');
+        feedbackForm.hidden = true;
+        if (feedbackThanks) feedbackThanks.hidden = false;
+        return;
+      }
+
+      const payload = new FormData();
+      payload.append(GOOGLE_FORM_ENTRIES.rating, ratingInput.value);
+      payload.append(GOOGLE_FORM_ENTRIES.comment, feedbackComment.value.trim());
+      payload.append(GOOGLE_FORM_ENTRIES.name, feedbackName.value.trim());
+      payload.append(GOOGLE_FORM_ENTRIES.email, feedbackEmail.value.trim());
+
       try {
-        const res = await fetch(FEEDBACK_ENDPOINT, {
+        // Google Forms' response endpoint doesn't allow CORS, so this request is
+        // sent "no-cors": the browser can't read back a real success/error status.
+        // As long as the network request itself goes through, we treat it as sent.
+        await fetch(`https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            rating: ratingInput.value,
-            comment: feedbackComment.value.trim(),
-            name: feedbackName.value.trim(),
-            email: feedbackEmail.value.trim()
-          })
+          mode: 'no-cors',
+          body: payload
         });
-        if (!res.ok) throw new Error('Backend response not ok');
         feedbackForm.hidden = true;
         if (feedbackThanks) feedbackThanks.hidden = false;
       } catch (err) {
