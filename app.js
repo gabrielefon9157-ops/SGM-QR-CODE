@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Feedback form: star rating + submission straight to a Google Form (answers land in its linked Sheet) ---
+  // --- Feedback form: star rating + submission straight to Supabase ---
   const stars = document.querySelectorAll('.star');
   const ratingInput = document.getElementById('rating-value');
   const feedbackForm = document.getElementById('feedback-form');
@@ -195,14 +195,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedbackThanks = document.getElementById('feedback-thanks');
   const feedbackSubmit = document.getElementById('feedback-submit');
 
-  // TODO: sostituisci con il tuo ID form e i tuoi entry ID reali (vedi istruzioni)
-  const GOOGLE_FORM_ID = 'YOUR_FORM_ID';
-  const GOOGLE_FORM_ENTRIES = {
-    rating: 'entry.YOUR_RATING_ENTRY_ID',
-    comment: 'entry.YOUR_COMMENT_ENTRY_ID',
-    name: 'entry.YOUR_NAME_ENTRY_ID',
-    email: 'entry.YOUR_EMAIL_ENTRY_ID'
-  };
+  const SUPABASE_URL = 'https://ushhbutydsezhfnthxhj.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVzaGhidXR5ZHNlemhmbnRoeGhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4ODE4MTQsImV4cCI6MjEwMDQ1NzgxNH0.aKgDnHoOuvep5TcnO1aHte3kjYwr9Ysvh02tkKgFAO8';
+  const SUPABASE_TABLE = 'feedback';
 
   stars.forEach((star) => {
     star.addEventListener('click', () => {
@@ -250,28 +245,30 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackSubmit.disabled = true;
       feedbackSubmit.textContent = 'Invio...';
 
-      if (GOOGLE_FORM_ID.includes('YOUR_FORM_ID')) {
-        console.warn('[SGM] Google Form non configurato: sostituisci GOOGLE_FORM_ID e GOOGLE_FORM_ENTRIES in app.js (vedi istruzioni).');
+      if (SUPABASE_URL.includes('YOUR_SUPABASE_URL')) {
+        console.warn('[SGM] Supabase non configurato: sostituisci SUPABASE_URL e SUPABASE_ANON_KEY in app.js (vedi istruzioni).');
         feedbackForm.hidden = true;
         if (feedbackThanks) feedbackThanks.hidden = false;
         return;
       }
 
-      const payload = new FormData();
-      payload.append(GOOGLE_FORM_ENTRIES.rating, ratingInput.value);
-      payload.append(GOOGLE_FORM_ENTRIES.comment, feedbackComment.value.trim());
-      payload.append(GOOGLE_FORM_ENTRIES.name, feedbackName.value.trim());
-      payload.append(GOOGLE_FORM_ENTRIES.email, feedbackEmail.value.trim());
-
       try {
-        // Google Forms' response endpoint doesn't allow CORS, so this request is
-        // sent "no-cors": the browser can't read back a real success/error status.
-        // As long as the network request itself goes through, we treat it as sent.
-        await fetch(`https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
           method: 'POST',
-          mode: 'no-cors',
-          body: payload
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({
+            rating: parseInt(ratingInput.value, 10),
+            comment: feedbackComment.value.trim(),
+            name: feedbackName.value.trim(),
+            email: feedbackEmail.value.trim()
+          })
         });
+        if (!res.ok) throw new Error('Supabase response not ok: ' + res.status);
         feedbackForm.hidden = true;
         if (feedbackThanks) feedbackThanks.hidden = false;
       } catch (err) {
