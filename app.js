@@ -242,6 +242,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (feedbackError) feedbackError.hidden = true;
 
+      feedbackSubmit.classList.add('jump');
+      feedbackSubmit.addEventListener('animationend', () => {
+        feedbackSubmit.classList.remove('jump');
+      }, { once: true });
+
       feedbackSubmit.disabled = true;
       feedbackSubmit.textContent = 'Invio...';
 
